@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Sathya Sai Higher Secondary School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        :root {
+            --primary: #6a0dad;
+            --secondary: #ff6b00;
+            --accent: #ffd700;
+            --light: #f8f9fa;
+            --dark: #1a1a2e;
+            --text: #333;
+            --success: #28a745;
+            --info: #17a2b8;
+            --purple-light: #8a2be2;
+            --purple-dark: #4b0082;
+            --notice: #ff9900;
+        }
+        body {
+            background: linear-gradient(135deg, #f9f3ff 0%, #f0e6ff 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        /* Decorative background elements */
+        .bg-element {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.08;
+        }
+        .bg-1 {
+            top: 10%;
+            left: 5%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, var(--purple-light), transparent);
+            border-radius: 50%;
+            animation: pulse 8s infinite ease-in-out;
+        }
+        .bg-2 {
+            bottom: 15%;
+            right: 8%;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, var(--accent), transparent);
+            transform: rotate(45deg);
+            animation: rotate 25s infinite linear;
+        }
+        .bg-3 {
+            top: 40%;
+            left: 20%;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--purple-dark), transparent);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morph 12s infinite ease-in-out;
+        }
+        /* Keyframes */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.08; }
+            50% { transform: scale(1.1); opacity: 0.15; }
+        }
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            33% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            66% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            transition: all 0.4s ease;
+        }
+        nav.scrolled {
+            padding: 1rem 5%;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .logo h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--purple-light), var(--purple-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 0.2rem;
+        }
+        .logo span {
+            color: var(--secondary);
+            text-shadow: 0 2px 4px rgba(255, 107, 0, 0.2);
+        }
+        .logo h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--purple-light);
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        .nav-links li {
+            position: relative;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: var(--purple-light);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        /* Login Dropdown */
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            width: 220px;
+            padding: 1rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            color: var(--dark);
+            transition: all 0.2s ease;
+        }
+        .dropdown-content a:hover {
+            background: rgba(106, 13, 173, 0.08);
+            color: var(--purple-light);
+            transform: translateX(5px);
+        }
+        .dropdown-content a i {
+            margin-right: 10px;
+            color: var(--purple-light);
+        }
+        .nav-btn {
+            background: linear-gradient(135deg, var(--purple-light), var(--purple-dark));
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(106, 13, 173, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn:hover {
+            background: linear-gradient(135deg, var(--secondary), #e55a00);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.4);
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--purple-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .menu-toggle:hover {
+            color: var(--secondary);
+        }
+        /* Important Notice Banner */
+        .notice-banner {
+            background: transparent;
+            color: #000;
+            padding: 12px 0;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: none;
+            z-index: 10;
+        }
+        .notice-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scrollNotice 25s linear infinite;
+            padding-right: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #000;
+        }
+        .notice-content i {
+            margin: 0 15px;
+            color: #000;
+            animation: pulseIcon 2s infinite;
+        }
+        @keyframes scrollNotice {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        @keyframes pulseIcon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        /* Search Bar */
+        .search-bar {
+            width: 100%;
+            padding: 15px 5%;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 999;
+            margin-top: 80px;
+        }
+        .search-container {
+            display: flex;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .search-container i {
+            color: var(--purple-light);
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+        .search-container input {
+            border: none;
+            outline: none;
+            flex-grow: 1;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+        /* Hero Section */
+        #hero {
+            padding: 100px 5% 50px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--purple-light) 0%, var(--purple-dark) 100%);
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1s ease-in-out;
+            padding-top: 50px;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .hero-content h1 span {
+            color: var(--accent);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        .hero-buttons .nav-btn {
+            margin: 0 10px;
+            padding: 1rem 2.5rem;
+        }
+        /* Main Content Sections */
+        .content-section {
+            padding: 6rem 5%;
+            margin-top: 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 5;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        .content-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--purple-dark);
+            position: relative;
+        }
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: var(--secondary);
+            border-radius: 5px;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--purple-light), var(--secondary));
+            transition: all 0.3s ease;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        .card i {
+            font-size: 3rem;
+            color: var(--purple-light);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .card:hover i {
+            color: var(--secondary);
+            transform: scale(1.1);
+        }
+        .card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--purple-dark);
+        }
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        /* Statistics Section */
+        .chaitanya-stats {
+            text-align: center;
+            padding: 6rem 5%;
+            background: var(--purple-dark);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        .chaitanya-stats::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            transform: rotate(45deg);
+        }
+        .chaitanya-stats h2 {
+            color: white;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .stat-label {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #e0e0e0;
+        }
+        /* Timeline Section */
+        .timeline-section {
+            padding: 6rem 5%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--purple-light);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: white;
+            border: 4px solid var(--secondary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .left {
+            left: 0;
+        }
+        .right {
+            left: 50%;
+        }
+        .right::after {
+            left: -16px;
+        }
+        .timeline-item-content {
+            padding: 20px 30px;
+            background-color: var(--purple-light);
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            color: white;
+        }
+        .timeline-item-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        .timeline-item-content p {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        .left .timeline-item-content::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid var(--purple-light);
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent var(--purple-light);
+        }
+        .right .timeline-item-content::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid var(--purple-light);
+            border-width: 10px 10px 10px 0;
+            border-color: transparent var(--purple-light) transparent transparent;
+        }
+        /* Footer */
+        footer {
+            background: var(--purple-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 30px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        footer p {
+            margin: 0;
+        }
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2.5rem;
+                transition: right 0.5s ease-in-out;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                padding-top: 60px;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links li a {
+                font-size: 1.5rem;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            nav .nav-btn {
+                display: none;
+            }
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item::before {
+                left: 60px;
+                border: medium solid white;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent white transparent transparent;
+            }
+            .left::after, .right::after {
+                left: 15px;
+            }
+            .right {
+                left: 0;
+            }
+        }
+
+        /* Modal/Popup styles for Login */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1001; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 40px;
+            border-radius: 15px;
+            border: none;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            animation: slideIn 0.4s ease-in-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            color: var(--dark);
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--secondary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modal-content h2 {
+            text-align: center;
+            color: var(--purple-dark);
+            margin-bottom: 2rem;
+        }
+
+        .tab-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #999;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .tab-button.active {
+            color: var(--purple-dark);
+        }
+        .tab-button::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            transition: background 0.3s ease;
+        }
+        .tab-button.active::after {
+            background: var(--purple-dark);
+        }
+
+        .login-form-content {
+            display: none;
+        }
+        .login-form-content.active {
+            display: block;
+        }
+
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .login-form input[type="text"]:focus,
+        .login-form input[type="password"]:focus {
+            border-color: var(--purple-light);
+            box-shadow: 0 0 8px rgba(106, 13, 173, 0.2);
+        }
+        .login-form button {
+            background: linear-gradient(135deg, var(--purple-light), var(--purple-dark));
+            color: white;
+            padding: 14px 20px;
+            margin: 20px 0 10px 0;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .login-form button:hover {
+            background: linear-gradient(135deg, var(--secondary), #e55a00);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+        }
+
+        /* User Details Section */
+        #userDetailsSection {
+            display: none; /* Initially hidden */
+            padding: 2rem 5%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            margin-top: 150px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        #userDetailsSection .user-welcome {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--purple-dark);
+            margin-bottom: 1rem;
+        }
+        #userDetailsSection .details-card {
+            background: #f9f3ff;
+            border: 1px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        #userDetailsSection .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        #userDetailsSection .detail-item i {
+            font-size: 1.5rem;
+            color: var(--purple-light);
+        }
+        #userDetailsSection .detail-item strong {
+            color: var(--purple-dark);
+            font-size: 1.1rem;
+        }
+        #userDetailsSection .detail-item span {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        #userDetailsSection .logout-btn {
+            background: var(--secondary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 200px;
+            margin: 20px auto 0;
+            display: block;
+            transition: all 0.3s ease;
+        }
+        #userDetailsSection .logout-btn:hover {
+            background: #e55a00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="bg-element bg-1"></div>
+    <div class="bg-element bg-2"></div>
+    <div class="bg-element bg-3"></div>
+
+    <nav>
+        <div class="logo">
+            <h1>Sri Sathya Sai</h1>
+            <h2>Higher Secondary School</h2>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Admissions</a></li>
+            <li><a href="#">Academics</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#" class="nav-btn" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+    <div class="search-bar">
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search the website...">
+        </div>
+    </div>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Welcome to <span>Sri Sathya Sai Higher Secondary School</span></h1>
+                <p>Nurturing young minds to become compassionate leaders and responsible citizens. Join us on a journey of excellence, values, and holistic development.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="nav-btn">Learn More</a>
+                    <a href="#" class="nav-btn">Admissions</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Popup Modal -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>Login</h2>
+                <div class="tab-container">
+                    <button class="tab-button active" data-tab="parent">Parent Login</button>
+                    <button class="tab-button" data-tab="student">Student Login</button>
+                </div>
+
+                <!-- Parent Login Form -->
+                <div id="parent-login-form" class="login-form-content active">
+                    <form class="login-form" onsubmit="handleLogin(event, 'parent')">
+                        <label for="parent-id"><b>Parent ID</b></label>
+                        <input type="text" placeholder="Enter Parent ID" name="parent-id" required>
+
+                        <label for="parent-psw"><b>Password</b></label>
+                        <input type="password" placeholder="Enter Password" name="parent-psw" required>
+
+                        <button type="submit">Login</button>
+                    </form>
+                </div>
+
+                <!-- Student Login Form -->
+                <div id="student-login-form" class="login-form-content">
+                    <form class="login-form" onsubmit="handleLogin(event, 'student')">
+                        <label for="student-id"><b>Student ID</b></label>
+                        <input type="text" placeholder="Enter Student ID" name="student-id" required>
+
+                        <label for="student-psw"><b>Password</b></label>
+                        <input type="password" placeholder="Enter Password" name="student-psw" required>
+
+                        <button type="submit">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Details Section (Hidden by default) -->
+        <section id="userDetailsSection">
+            <p class="user-welcome">Welcome, <span id="userName">User</span>!</p>
+            <div class="details-card">
+                <div class="detail-item">
+                    <i class="fas fa-user-circle"></i>
+                    <strong>Role:</strong>
+                    <span id="userRole"></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-id-badge"></i>
+                    <strong>ID:</strong>
+                    <span id="userID"></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-envelope"></i>
+                    <strong>Email:</strong>
+                    <span id="userEmail"></span>
+                </div>
+                <div class="detail-item" id="parentStudentName" style="display:none;">
+                    <i class="fas fa-child"></i>
+                    <strong>Student's Name:</strong>
+                    <span id="studentName"></span>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+        </section>
+
+        <section class="content-section" id="academics">
+            <h2>Our Academics</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Curriculum</h3>
+                    <p>A comprehensive curriculum designed for academic excellence and intellectual growth.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-flask"></i>
+                    <h3>Science Labs</h3>
+                    <p>State-of-the-art labs for hands-on learning and scientific exploration.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Computer Education</h3>
+                    <p>Integrating technology to prepare students for a digital future.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="chaitanya-stats">
+            <h2>School in Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="1500">0</span>
+                    <span class="stat-label">Students Enrolled</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="75">0</span>
+                    <span class="stat-label">Qualified Teachers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="98">0</span>
+                    <span class="stat-label">Pass Percentage</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="10">0</span>
+                    <span class="stat-label">Years of Excellence</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline-section" id="history">
+            <h2>Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-item-content">
+                        <h3>2010 - Foundation</h3>
+                        <p>Established with a vision to provide quality education and moral values.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-item-content">
+                        <h3>2015 - Expansion</h3>
+                        <p>Opened new academic blocks and introduced advanced learning programs.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-item-content">
+                        <h3>2020 - Digital Leap</h3>
+                        <p>Integrated smart classrooms and e-learning platforms for modern education.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-item-content">
+                        <h3>2024 - New Milestones</h3>
+                        <p>Achieved top rankings in regional academic competitions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Sri Sathya Sai Higher Secondary School. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Sticky nav on scroll
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+
+            // Login Modal functionality
+            const loginModal = document.getElementById('loginModal');
+            const loginBtn = document.getElementById('loginBtn');
+            const closeBtn = document.querySelector('.close-btn');
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const loginForms = document.querySelectorAll('.login-form-content');
+            const userDetailsSection = document.getElementById('userDetailsSection');
+
+            // Open login modal
+            loginBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                loginModal.style.display = 'flex';
+            });
+
+            // Close login modal
+            closeBtn.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+            });
+
+            // Close modal when clicking outside of it
+            window.addEventListener('click', (event) => {
+                if (event.target == loginModal) {
+                    loginModal.style.display = 'none';
+                }
+            });
+
+            // Tab switching for login forms
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tab = button.getAttribute('data-tab');
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    loginForms.forEach(form => form.classList.remove('active'));
+
+                    button.classList.add('active');
+                    document.getElementById(`${tab}-login-form`).classList.add('active');
+                });
+            });
+
+            // Function to handle login form submission
+            window.handleLogin = (event, userType) => {
+                event.preventDefault();
+                // In a real application, you would handle authentication here.
+                // For this example, we'll just simulate a successful login
+                // and grab the input values.
+                const form = event.target;
+                const userId = form.querySelector('input[type="text"]').value;
+                const userPsw = form.querySelector('input[type="password"]').value;
+
+                // Simple validation check (you would replace this with actual auth logic)
+                if (userId && userPsw) {
+                    const userNameSpan = document.getElementById('userName');
+                    const userRoleSpan = document.getElementById('userRole');
+                    const userIDSpan = document.getElementById('userID');
+                    const userEmailSpan = document.getElementById('userEmail');
+                    const parentStudentNameDiv = document.getElementById('parentStudentName');
+                    const studentNameSpan = document.getElementById('studentName');
+
+                    if (userType === 'parent') {
+                        userNameSpan.textContent = "Parent";
+                        userRoleSpan.textContent = "Parent";
+                        userIDSpan.textContent = userId;
+                        userEmailSpan.textContent = "parent@example.com"; // Placeholder email
+                        studentNameSpan.textContent = "Student's Name"; // Placeholder
+                        parentStudentNameDiv.style.display = 'flex';
+                    } else if (userType === 'student') {
+                        userNameSpan.textContent = "Student";
+                        userRoleSpan.textContent = "Student";
+                        userIDSpan.textContent = userId;
+                        userEmailSpan.textContent = "student@example.com"; // Placeholder email
+                        parentStudentNameDiv.style.display = 'none';
+                    }
+
+                    // Hide the login modal and show the user details
+                    loginModal.style.display = 'none';
+                    userDetailsSection.style.display = 'block';
+
+                    // Scroll to the user details section
+                    userDetailsSection.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    // You can add a custom error message here
+                    console.log("Please enter both ID and Password.");
+                }
+            };
+
+            // Function to handle logout
+            window.handleLogout = () => {
+                // Hide the user details section and show the login button again
+                userDetailsSection.style.display = 'none';
+                // Reset form fields if needed
+            };
+
+            // Sri Satya Sai Schools Statistics Animation
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const animateStats = () => {
+                statNumbers.forEach(number => {
+                    const target = +number.getAttribute('data-target');
+                    const increment = target / 200;
+
+                    const updateNumber = () => {
+                        const current = +number.innerText;
+
+                        if (current < target) {
+                            number.innerText = Math.ceil(current + increment);
+                            setTimeout(updateNumber, 10);
+                        } else {
+                            number.innerText = target.toLocaleString();
+                        }
+                    };
+
+                    updateNumber();
+                });
+            };
+            // Intersection Observer for triggering statistics animation
+            const statsSection = document.querySelector('.chaitanya-stats');
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateStats();
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            if (statsSection) {
+                statsObserver.observe(statsSection);
+            }
+        });
+    </script>
+</body>
+</html>

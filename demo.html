@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sri Satya Sai School Popup</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Popup Overlay */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.75);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Popup Content */
+    .popup-content {
+      background-color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      position: relative;
+      max-width: 420px;
+      max-height: 95vh;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      animation: floatTogether 3s ease-in-out infinite;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .popup-image {
+      max-width: 100%;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+        @keyframes floatTogether {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    /* Close Button */
+    .close-button {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 26px;
+      cursor: pointer;
+      color: #333;
+      background: transparent;
+      border: none;
+    }
+
+    .close-button:hover {
+      color: crimson;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="schoolPopup" class="popup-overlay">
+    <div class="popup-content">
+      <button class="close-button">&times;</button>
+      <img src="popup3.png" alt="Sri Satya Sai Girl Student" class="popup-image" />
+      <!-- You can add heading or slogan below the image if you want -->
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const schoolPopup = document.getElementById('schoolPopup');
+      const closeButton = document.querySelector('.close-button');
+
+      function closePopup() {
+        schoolPopup.style.display = 'none';
+      }
+
+      closeButton.addEventListener('click', closePopup);
+
+      schoolPopup.addEventListener('click', function (event) {
+        if (event.target === schoolPopup) {
+          closePopup();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
